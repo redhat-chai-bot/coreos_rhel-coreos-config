@@ -86,10 +86,9 @@ finish() {
     # analogous to Anaconda's chroot into /sysroot. The key part
     # here is that we do this *before* the initial switch root.
     #
-    # On EL9, fips-mode-setup configures the crypto-policy on disk.
-    #
-    # On EL10, fips-mode-setup was removed (RHEL-65652), so we call
-    # update-crypto-policies directly.
+    # On older RHEL versions, fips-mode-setup configured the crypto-policy
+    # on disk. On RHEL 10+, fips-mode-setup was removed (RHEL-65652), so
+    # we call update-crypto-policies directly.
     if [ -e /sysroot/usr/bin/fips-mode-setup ]; then
         sysroot_bwrap env                                   \
                       FIPS_MODE_SETUP_SKIP_WARNING=1        \

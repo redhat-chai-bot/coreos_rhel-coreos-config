@@ -17,13 +17,6 @@ ostree-layers:
   - overlay.d/30gcp-udev-rules
 
 conditional-include:
-  # Configuration specific to el9
-  - if: osversion == "centos-9"
-    include:
-      - manifest-el9-shared.yaml
-  - if: osversion == "rhel-9.8"
-    include:
-      - manifest-el9-shared.yaml
   # Configuration specific to el10
   - if: osversion == "centos-10"
     include:
@@ -37,22 +30,12 @@ documentation: false
 recommends: false
 
 postprocess:
-  # Set composefs to `maybe` for now because older bootimages
-  # could be starting with an OSTree that's not new enough.
-  # https://github.com/openshift/os/issues/1678
-  # This used to be in manifest-el9-shared.yaml, but because of subtle
-  # rpm-ostree include semantics, it runs too early, i.e. before `prepare-root.conf`
-  # is actually written. This will become irrelevant when we move to `podman build`.
-  # https://github.com/coreos/rhel-coreos-config/issues/12
+  # Verify composefs is configured
   - |
     #!/usr/bin/bash
     set -xeuo pipefail
-    source /etc/os-release
     # always expect the file to be there, and that it turns on composefs
     grep -Pz '\[composefs\]\nenabled = yes\n' /usr/lib/ostree/prepare-root.conf
-    if [[ $VERSION_ID = 9.* ]]; then
-      sed -i -e 's,enabled = yes,enabled = maybe,' /usr/lib/ostree/prepare-root.conf
-    fi
 
   # Mark the OS as of the CoreOS variant.
   # XXX: should be part of a centos/redhat-release subpackage instead

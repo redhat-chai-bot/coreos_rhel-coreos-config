@@ -26,12 +26,7 @@ case "${AUTOPKGTEST_REBOOT_MARK:-}" in
 
     # in prow there isn't any repos in the image, so we use the centos stream repos
     if [ -z "$(ls -A /etc/yum.repos.d/)" ]; then
-       if match_maj_ver "9"; then
-        repo_name=c9s.repo
-        if [ ! -e /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-Official ]; then
-            runv curl -sSLf https://centos.org/keys/RPM-GPG-KEY-CentOS-Official-SHA256 -o /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-Official
-        fi
-        elif match_maj_ver "10"; then
+       if match_maj_ver "10"; then
             repo_name=c10s.repo
             if [ ! -e /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial-SHA256 ]; then
                 runv curl -sSLf https://centos.org/keys/RPM-GPG-KEY-CentOS-Official-SHA256 -o /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial-SHA256

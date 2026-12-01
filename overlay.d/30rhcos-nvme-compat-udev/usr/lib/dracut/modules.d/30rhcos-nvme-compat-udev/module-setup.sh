@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# NVMe by-id/ symlinks changed wrt leading spaces from RHEL8 to RHEL9:
+# NVMe by-id/ symlinks changed wrt leading spaces between RHEL major versions:
 # https://issues.redhat.com/browse/OCPBUGS-11375
 # https://github.com/systemd/systemd/issues/27155
 
